@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Business Kickstart Kit - Manifest & Monetize</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4a1a7a 0%, #1e3a8a 100%);
+            --accent-gold: #ffd700;
+            --gold-glow: #ffed4e;
+            --text-white: #ffffff;
+            --text-light: #e5e7eb;
+            --text-gray: #9ca3af;
+            --dark-overlay: rgba(16, 16, 32, 0.9);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-gradient);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold), var(--gold-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(30, 58, 138, 0.3) 0%, transparent 50%),
+                var(--primary-gradient);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-white) 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--gold-glow));
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+            animation: glow 2s infinite;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Phoenix Icon */
+        .phoenix-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--accent-gold), var(--gold-glow));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--text-white) 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Problem & Solution */
+        .problem-solution {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .problem, .solution {
+            padding: 2rem;
+        }
+
+        .problem h3, .solution h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        /* What's Included */
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .deliverable-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deliverable-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .deliverable-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            transition: left 0.6s;
+        }
+
+        .deliverable-card:hover::before {
+            left: 100%;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--gold-glow));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: #1a1a2e;
+        }
+
+        .deliverable-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .deliverable-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Social Proof */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            border-left: 4px solid var(--accent-gold);
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial-card blockquote {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            background:
+                radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 70%),
+                var(--primary-gradient);
+            text-align: center;
+        }
+
+        .cta-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(15px);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-white) 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Email Form */
+        .email-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 2rem auto 0;
+            flex-wrap: wrap;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-white);
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+            min-width: 250px;
+        }
+
+        .email-input::placeholder {
+            color: var(--text-gray);
+        }
+
+        .email-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .copyright {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--primary-gradient);
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 2rem;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--accent-gold);
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .deliverables-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .email-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .email-input {
+                min-width: auto;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .modal-content {
+                margin: 10% auto;
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Manifest & Monetize</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="phoenix-icon">🔥</div>
+                <h1>Transform Your Vision Into a Profitable AI-Powered Business</h1>
+                <p>Get the complete roadmap to manifest your dream business and monetize it with cutting-edge AI in just 30 days. No overwhelm, no confusion—just elegant clarity.</p>
+                <button class="cta-button" onclick="scrollToForm()">Get the Free Kit</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section problem-solution">
+        <div class="container">
+            <div class="two-column">
+                <div class="problem">
+                    <h3>The Entrepreneurial Maze</h3>
+                    <p>You have a brilliant vision, but the path forward feels overwhelming. Countless AI tools promise everything, yet you're drowning in options with no clear strategy. Traditional business advice feels outdated, and you're caught between your spiritual values and the desire for genuine prosperity.</p>
+                    <p>The result? Analysis paralysis, scattered energy, and dreams that remain just that—dreams.</p>
+                </div>
+                <div class="solution">
+                    <h3>Your Elegant Solution</h3>
+                    <p>The AI Business Kickstart Kit cuts through the noise with a crystal-clear, step-by-step blueprint. This isn't just another generic business course—it's a carefully curated system that honors your consciousness while leveraging the most powerful AI tools available.</p>
+                    <p>Transform confusion into clarity. Turn overwhelm into elegant action. Manifest your vision into a thriving, profitable reality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Your Complete Business Transformation Toolkit</h2>
+            <div class="deliverables-grid">
+                <div class="deliverable-card">
+                    <div class="card-icon">📖</div>
+                    <h4>The 30-Day Blueprint</h4>
+                    <p>Your step-by-step roadmap to launching a profitable AI-powered business. Every day mapped out with precise actions, eliminating guesswork and accelerating your success.</p>
+                </div>
+                <div class="deliverable-card">
+                    <div class="card-icon">✅</div>
+                    <h4>Quick Start Checklist</h4>
+                    <p>Never miss a crucial step with this comprehensive checklist that ensures you're building on solid foundations from day one.</p>
+                </div>
+                <div class="deliverable-card">
+                    <div class="card-icon">💰</div>
+                    <h4>Pricing Strategy Guide</h4>
+                    <p>Price your offerings with confidence using proven strategies that honor your worth while attracting ideal clients willing to invest in transformation.</p>
+                </div>
+                <div class="deliverable-card">
+                    <div class="card-icon">⚖️</div>
+                    <h4>Legal Templates Pack</h4>
+                    <p>Protect your business with professional-grade legal documents, terms of service, and privacy policies that give you peace of mind.</p>
+                </div>
+                <div class="deliverable-card">
+                    <div class="card-icon">🤖</div>
+                    <h4>AI Prompts Library</h4>
+                    <p>Unlock the full potential of AI with our curated collection of powerful prompts for content creation, strategy, and business optimization.</p>
+                </div>
+                <div class="deliverable-card">
+                    <div class="card-icon">📱</div>
+                    <h4>Social Media Templates</h4>
+                    <p>Elegant, conversion-focused templates for all major platforms. Build your brand presence effortlessly while maintaining authenticity.</p>
+                </div>
+                <div class="deliverable-card">
+                    <div class="card-icon">📧</div>
+                    <h4>Email Sequence Swipe File</h4>
+                    <p>Proven email sequences that nurture leads and convert prospects into loyal clients, written with conscious entrepreneurship principles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Transformation Stories</h2>
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <blockquote>"The AI Business Kickstart Kit transformed my scattered ideas into a clear, profitable business model. Within 30 days, I had my first paying clients and a system that works while I sleep."</blockquote>
+                    <div class="testimonial-author">— Sarah M., Conscious Business Coach</div>
+                </div>
+                <div class="testimonial-card">
+                    <blockquote>"I was overwhelmed by all the AI tools available. This kit showed me exactly which ones to use and how. My productivity increased 10x while maintaining my authentic voice."</blockquote>
+                    <div class="testimonial-author">— David L., Digital Wellness Consultant</div>
+                </div>
+                <div class="testimonial-card">
